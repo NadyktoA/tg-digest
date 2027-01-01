@@ -1,0 +1,24 @@
+{
+  "sources": [
+    { "name": "habr_ai", "type": "tg", "username": "habr_ai", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "postypashki_old", "type": "tg", "username": "postypashki_old", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "sid_inves", "type": "tg", "username": "sid_inves", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "finindie", "type": "tg", "username": "finindie", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "data_secrets", "type": "tg", "username": "data_secrets", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "alexey_pivo_varov", "type": "tg", "username": "alexey_pivo_varov", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "chickencurryshow", "type": "tg", "username": "chickencurryshow", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "cryptoessay", "type": "tg", "username": "cryptoessay", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "karsotel", "type": "tg", "username": "karsotel", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "claearly", "type": "tg", "username": "claearly", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "prostoecon", "type": "tg", "username": "prostoecon", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "kiwieducation", "type": "tg", "username": "kiwieducation", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "stats_for_science", "type": "tg", "username": "stats_for_science", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "nikolai_miachin", "type": "tg", "username": "nikolai_miachin", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "noukashblog", "type": "tg", "username": "noukashblog", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "granitebonds", "type": "tg", "username": "granitebonds", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "yandexforanalytics", "type": "tg", "username": "yandexforanalytics", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "ravasiliev_ch", "type": "tg", "username": "ravasiliev_ch", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "prostofin_result", "type": "tg", "username": "prostofin_result", "note": "Сводка по всем постам, рекламные посты пропустить." },
+    { "name": "ponchiknews", "type": "tg", "username": "ponchiknews", "note": "Сводка по всем постам, рекламные посты пропустить." }
+  ]
+}
