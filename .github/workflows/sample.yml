@@ -1,0 +1,38 @@
+name: sample-posts
+
+on:
+  workflow_dispatch:
+    inputs:
+      habr_limit:
+        description: "Сколько последних постов взять у habr_ai"
+        default: "100"
+      other_limit:
+        description: "Сколько последних постов взять у остальных каналов"
+        default: "20"
+
+permissions:
+  contents: write
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: python sample.py --habr ${{ inputs.habr_limit }} --other ${{ inputs.other_limit }}
+
+      - name: Save
+        run: |
+          git config user.name "digest-bot"
+          git config user.email "digest-bot@users.noreply.github.com"
+          git add out/sample
+          if git diff --cached --quiet; then
+            echo "Нечего сохранять"
+            exit 0
+          fi
+          git commit -m "sample: posts for digest rules tuning"
+          git push
