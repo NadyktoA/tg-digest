@@ -173,15 +173,17 @@ def save_posts(posts, keep_from):
 
 
 # --------------------------------------------------------------------------- output
-def render(posts, sources, keep_days, now):
+def render(posts, sources, keep_days, now, marker=None):
     notes = {s["name"]: s.get("note", "") for s in sources}
     by_src = {}
     for p in posts:
         by_src.setdefault(p["source"], []).append(p)
 
     lines = [f"# Посты из Telegram-каналов (хранение {keep_days} дн.)", "",
-             f"Собрано: {now.astimezone(MSK).strftime('%Y-%m-%d %H:%M')} МСК", "",
-             "## Инструкции по источникам", ""]
+             f"Собрано: {now.astimezone(MSK).strftime('%Y-%m-%d %H:%M')} МСК"]
+    if marker is not None:
+        lines.append(f"Учтены посты новее прошлой сводки: {marker.strftime('%Y-%m-%d %H:%M')} МСК")
+    lines += ["", "## Инструкции по источникам", ""]
     for s in sources:
         note = notes.get(s["name"]) or "сводка по всем постам, рекламу пропускать"
         lines.append(f"- **{s['name']}**: {note}")
@@ -229,7 +231,17 @@ def main():
 
     alive = save_posts(posts, now - timedelta(days=args.keep_days))
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(render(alive, sources, args.keep_days, now), encoding="utf-8")
+    # в digest_input попадают только посты новее прошлой сводки (метка last_digest.txt),
+    # иначе за 4 дня хранения файл разрастается и не влезает в контекст модели
+    marker = None
+    last = OUT.parent / "last_digest.txt"
+    if last.exists():
+        try:
+            marker = datetime.strptime(last.read_text(encoding="utf-8").strip(), "%Y-%m-%d %H:%M").replace(tzinfo=MSK)
+        except ValueError:
+            marker = None
+    fresh = [p for p in alive if marker is None or datetime.fromisoformat(p["date"]) > marker]
+    OUT.write_text(render(fresh, sources, args.keep_days, now, marker), encoding="utf-8")
     REPORT.write_text(
         f"Сбор: {now.astimezone(MSK).strftime('%Y-%m-%d %H:%M')} МСК\n\n" + "\n".join(report) + "\n",
         encoding="utf-8",
@@ -237,7 +249,7 @@ def main():
     MARKER.write_text(now.astimezone(MSK).strftime("%Y-%m-%d %H:%M") + "\n", encoding="utf-8")
 
     print("\n".join(report))
-    print(f"Итого в digest_input: {len(alive)} постов -> {OUT.relative_to(ROOT)}")
+    print(f"Итого в digest_input: {len(fresh)} постов (хранение: {len(alive)}) -> {OUT.relative_to(ROOT)}")
     if any(r.startswith("FAIL") for r in report):
         sys.exit(0 if len(alive) else 1)
 
