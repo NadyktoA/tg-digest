@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / "config.json"
 POSTS = ROOT / "data" / "posts.jsonl"
 OUT = ROOT / "out" / "digest_input.md"
+REPORT = ROOT / "out" / "collect_report.txt"
 
 MSK = timezone(timedelta(hours=3))
 
@@ -226,6 +227,10 @@ def main():
     alive = save_posts(posts, now - timedelta(days=args.keep_days))
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(render(alive, sources, args.keep_days, now), encoding="utf-8")
+    REPORT.write_text(
+        f"Сбор: {now.astimezone(MSK).strftime('%Y-%m-%d %H:%M')} МСК\n\n" + "\n".join(report) + "\n",
+        encoding="utf-8",
+    )
 
     print("\n".join(report))
     print(f"Итого в digest_input: {len(alive)} постов -> {OUT.relative_to(ROOT)}")
