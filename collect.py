@@ -26,6 +26,7 @@ CONFIG = ROOT / "config.json"
 POSTS = ROOT / "data" / "posts.jsonl"
 OUT = ROOT / "out" / "digest_input.md"
 REPORT = ROOT / "out" / "collect_report.txt"
+MARKER = ROOT / "out" / "collect_marker.txt"
 
 MSK = timezone(timedelta(hours=3))
 
@@ -122,6 +123,8 @@ def fetch_telegram(username, since, max_pages=20, pause=1.0):
                 m = MSG_TEXT.search(chunk)
                 text = html_to_text(m.group(1)) if m else ""
                 pv = PREVIEW.search(chunk)
+                if not re.search(r"[A-Za-zА-Яа-яЁё]", text) and not pv:
+                    text = ""  # только эмодзи/картинки без текста и без превью
                 item = {"source": username, "id": pid, "date": dt.isoformat(),
                         "url": f"https://t.me/{username}/{num}", "text": text,
                         "preview_url": None, "preview_title": None, "preview_desc": None}
@@ -231,6 +234,7 @@ def main():
         f"Сбор: {now.astimezone(MSK).strftime('%Y-%m-%d %H:%M')} МСК\n\n" + "\n".join(report) + "\n",
         encoding="utf-8",
     )
+    MARKER.write_text(now.astimezone(MSK).strftime("%Y-%m-%d %H:%M") + "\n", encoding="utf-8")
 
     print("\n".join(report))
     print(f"Итого в digest_input: {len(alive)} постов -> {OUT.relative_to(ROOT)}")
