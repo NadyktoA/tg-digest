@@ -23,8 +23,11 @@ def main():
     ap.add_argument("--other", type=int, default=20)
     ap.add_argument("--habr-channel", default="habr_ai")
     ap.add_argument("--out-dir", default="out/sample")
+    ap.add_argument("--only", default="", help="список username через запятую: взять только эти каналы")
+    ap.add_argument("--limit", type=int, default=0, help="сколько последних постов брать у каналов из --only")
     args = ap.parse_args()
 
+    only = [x.strip() for x in args.only.split(",") if x.strip()]
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     now = datetime.now(timezone.utc)
     since = now - timedelta(days=180)
@@ -33,7 +36,12 @@ def main():
 
     for s in cfg["sources"]:
         u = s["username"]
-        limit = args.habr if u == args.habr_channel else args.other
+        if only and u not in only:
+            continue
+        if only:
+            limit = args.limit or args.other
+        else:
+            limit = args.habr if u == args.habr_channel else args.other
         pages = math.ceil(limit / 20) + 1
         try:
             got = fetch_telegram(u, since, max_pages=pages)

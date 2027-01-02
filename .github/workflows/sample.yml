@@ -9,6 +9,12 @@ on:
       other_limit:
         description: "Сколько последних постов взять у остальных каналов"
         default: "20"
+      only:
+        description: "Только эти каналы (username через запятую); пусто = все каналы"
+        default: ""
+      limit:
+        description: "Сколько последних постов брать у каналов из only"
+        default: "20"
 
 permissions:
   contents: write
@@ -23,7 +29,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: python sample.py --habr ${{ inputs.habr_limit }} --other ${{ inputs.other_limit }}
+      - run: |
+          if [ -n "${{ inputs.only }}" ]; then
+            python sample.py --only "${{ inputs.only }}" --limit ${{ inputs.limit }}
+          else
+            python sample.py --habr ${{ inputs.habr_limit }} --other ${{ inputs.other_limit }}
+          fi
 
       - name: Save
         run: |
